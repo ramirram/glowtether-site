@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Support for Glowtether — how to play, common questions, accessibility, and how to reach us.">
+<title>Glowtether — Support</title>
+<style>
+  :root {
+    --ground: #0B1B2B;
+    --ground-deep: #071320;
+    --raised: #12283A;
+    --edge: #1D3A52;
+    --gold: #F2C14E;
+    --flame: #FFE9A8;
+    --text: #E8F0F5;
+    --muted: #8FA0AE;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --measure: 62ch;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--sans);
+    /* rem, not px: a reader who has raised their browser's default font size gets it. */
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .glow {
+    position: relative;
+    overflow: hidden;
+    background: var(--ground-deep);
+    border-bottom: 1px solid var(--edge);
+  }
+  .glow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -14rem;
+    width: 46rem;
+    height: 46rem;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(242,193,78,0.15) 0%, rgba(242,193,78,0.05) 38%, rgba(242,193,78,0) 68%);
+    pointer-events: none;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  header.hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3rem;
+    padding: 5rem 0 4rem;
+  }
+  .hero-copy { flex: 1 1 22rem; min-width: 0; }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    line-height: 1.05;
+    font-weight: 400;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+    color: var(--flame);
+  }
+
+  .lede {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin: 0 0 2rem;
+    max-width: 34ch;
+  }
+
+  .hero-note {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .phone {
+    flex: 0 0 auto;
+    /* Centres itself the moment it wraps onto its own flex line, at whatever width that
+       happens — the wrap point moves with the copy, so it cannot be pinned to a breakpoint.
+       In the unwrapped row .hero-copy absorbs the free space first, so this resolves to 0. */
+    margin-inline: auto;
+    width: min(15rem, 42vw);
+    border-radius: 1.6rem;
+    border: 1px solid var(--edge);
+    box-shadow: 0 1.5rem 4rem rgba(0,0,0,0.55), 0 0 3rem rgba(242,193,78,0.07);
+    overflow: hidden;
+    display: block;
+    background: var(--ground-deep);
+  }
+  .phone img { display: block; width: 100%; height: auto; }
+
+  main { padding: 4rem 0 5rem; }
+
+  section { margin: 0 0 3.5rem; max-width: var(--measure); }
+  section:last-child { margin-bottom: 0; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--flame);
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+  }
+
+  p { margin: 0 0 1.1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--flame); }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+  .contact {
+    background: var(--raised);
+    border: 1px solid var(--edge);
+    border-radius: 0.9rem;
+    padding: 1.6rem 1.9rem;
+    max-width: var(--measure);
+  }
+  .contact .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+  .contact .addr {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 3.2vw, 1.7rem);
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  /* Underlined even at rest: gold alone does not mean "link" on these pages (the eyebrow and
+     the privacy answers are gold too), and hover is not a thing a phone has. */
+  .contact .addr a {
+    text-decoration-color: rgba(242,193,78,0.45);
+    text-underline-offset: 4px;
+  }
+  .contact .addr a:hover { text-decoration-color: currentColor; }
+  .contact .note { color: var(--muted); font-size: 0.95rem; margin: 0.9rem 0 0; }
+
+  dl.faq { margin: 0; }
+  dl.faq div {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--edge);
+  }
+  dl.faq div:last-child { border-bottom: 1px solid var(--edge); }
+  dt {
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 0.4rem;
+  }
+  dd { margin: 0; color: var(--muted); }
+
+  ul.plain { margin: 0; padding-left: 1.15rem; color: var(--muted); }
+  ul.plain li { margin-bottom: 0.5rem; }
+  ul.plain strong { color: var(--text); font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--edge);
+    background: var(--ground-deep);
+    padding: 2.5rem 0 3.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  footer p { margin: 0 0 0.5rem; }
+  /* A bare line of text is a ~16px tap target; this gives the standalone footer link a
+     comfortable one on a phone without moving anything visibly. */
+  footer a { display: inline-block; padding: 0.35rem 0; }
+
+  @media (max-width: 640px) {
+    header.hero { padding: 3.5rem 0 2.5rem; gap: 2.5rem; }
+    .phone { width: min(13rem, 60vw); }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow">
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Support</p>
+        <h1>Glowtether</h1>
+        <p class="lede">A one-touch game about a firefly, a forest, and lanterns waiting to be lit.</p>
+        <p class="hero-note">Something not working, or just stuck? Write to us — a person reads every message.</p>
+      </div>
+      <div class="phone"><img src="img/corridor.png" alt="Glowtether gameplay: a lit lantern glowing at the bottom of a dark forest corridor, with unlit lanterns and their orbit rings above." width="480" height="853" decoding="async"></div>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <main>
+
+    <section>
+      <div class="contact">
+        <p class="label">Get in touch</p>
+        <p class="addr"><a href="mailto:ramitheschwami@gmail.com">ramitheschwami<wbr>@gmail.com</a></p>
+        <p class="note">We aim to reply within a few days. Telling us your device and iOS version helps a lot.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How to play</h2>
+      <p>Your firefly circles a lit lantern. Tap once to let go, and it flies in the direction it was heading. Land on the next lantern to light it; the forest brightens as you climb.</p>
+      <p>That is the whole game. There is nothing else to learn, and no tutorial to sit through — the early Challenges teach each idea by asking for it.</p>
+    </section>
+
+    <section>
+      <h2>Common questions</h2>
+      <dl class="faq">
+        <div>
+          <dt>Where is my progress saved?</dt>
+          <dd>On your device, and only on your device. There is no account and nothing to sign in to. Deleting the app deletes your records, so they cannot be recovered afterwards.</dd>
+        </div>
+        <div>
+          <dt>I only get one shot at the Daily?</dt>
+          <dd>You can replay the Daily as often as you like — but the first run you finish is the one that stands, whether you light the last lantern or fall short. The rule is on the Daily card before your first tap, so it is never a surprise.</dd>
+        </div>
+        <div>
+          <dt>The Daily's date doesn't match my phone's date.</dt>
+          <dd>The Daily turns over at midnight UTC, so that everyone in the world plays the same course on the same day. Depending on where you are that can land in the middle of your afternoon or evening, and the date printed on the card is the UTC one. The countdown on the card always tells you how long the current course has left.</dd>
+        </div>
+        <div>
+          <dt>A course I could play is locked again.</dt>
+          <dd>New courses are sometimes added part-way up the ladder, which puts them in front of the ones above. A course you had already finished stays open — its record and its stars are stored against the course itself rather than its position, so nothing moves. A course you had reached but not yet finished waits behind the new one until you clear it.</dd>
+        </div>
+        <div>
+          <dt>The motion makes me uncomfortable.</dt>
+          <dd>Turn on <strong>Reduce Motion</strong> in the game's settings. Screen shake, pulses and reveals switch off, while everything you need to read stays put.</dd>
+        </div>
+        <div>
+          <dt>Can I turn off sound or vibration?</dt>
+          <dd>Yes — <strong>Sound</strong> and <strong>Haptics</strong> are separate switches in settings, so you can keep one without the other. Sound covers the music and the effects together; there is no separate music switch.</dd>
+        </div>
+        <div>
+          <dt>Does it need the internet?</dt>
+          <dd>No. Glowtether works entirely offline, including the Daily. It never makes a network request.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Accessibility</h2>
+      <p>What is in the game today, and — because it matters more — what is not yet:</p>
+      <ul class="plain">
+        <li><strong>Reduce Motion</strong> — its own switch in the game's settings, which is where to set it; it is not inherited from iOS. Screen shake, pulses and reveals switch off, while everything you need to read stays put.</li>
+        <li><strong>Colour</strong> — the lit and unlit lanterns are told apart by brightness rather than hue, and every contrast that carries meaning is measured under simulated protanopia, deuteranopia, tritanopia and achromatopsia as well as typical vision. The firefly colours in the Collection are the honest exception: several are genuinely hard to tell apart with colour-vision deficiency, so each one is also named in text and flashes to its own rhythm.</li>
+        <li><strong>Larger text</strong> — menus are laid out and tested from 82% up to 194% of the standard size, so nothing overlaps or falls off screen at those sizes. <strong>Not yet:</strong> the game cannot read the text size you set in iOS, and has no setting of its own, so today it draws at the standard size on every device. This is the next accessibility job.</li>
+        <li><strong>VoiceOver</strong> — every screen carries a spoken label and a deliberate reading order. <strong>Not yet:</strong> we have not been able to confirm on a real iPhone that VoiceOver actually reads them, and we would rather say that than let you find out. If you use VoiceOver, we would genuinely like to hear from you.</li>
+      </ul>
+      <p>If one of these is what stands between you and the game, please write — it moves up the list.</p>
+    </section>
+
+    <section>
+      <h2>Privacy, briefly</h2>
+      <p>Glowtether collects nothing. No account, no analytics, no advertising, no network requests of any kind. The full statement is on the <a href="privacy.html">privacy page</a>.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Glowtether — Light the Night</p>
+    <p><a href="privacy.html">Privacy</a></p>
+    <p>&copy; 2026 Glowtether</p>
+  </div>
+</footer>
+</body>
+</html>

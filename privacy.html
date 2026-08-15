@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Glowtether's privacy policy. The app collects nothing: no account, no analytics, no advertising, no network requests.">
+<title>Glowtether — Privacy</title>
+<style>
+  :root {
+    --ground: #0B1B2B;
+    --ground-deep: #071320;
+    --raised: #12283A;
+    --edge: #1D3A52;
+    --gold: #F2C14E;
+    --flame: #FFE9A8;
+    --text: #E8F0F5;
+    --muted: #8FA0AE;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --measure: 62ch;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--sans);
+    /* rem, not px: a reader who has raised their browser's default font size gets it. */
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .glow {
+    position: relative;
+    overflow: hidden;
+    background: var(--ground-deep);
+    border-bottom: 1px solid var(--edge);
+  }
+  .glow::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -16rem;
+    width: 46rem;
+    height: 46rem;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(242,193,78,0.15) 0%, rgba(242,193,78,0.05) 38%, rgba(242,193,78,0) 68%);
+    pointer-events: none;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  header.hero {
+    position: relative;
+    padding: 5rem 0 4rem;
+    max-width: var(--measure);
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 1rem;
+    font-weight: 600;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    line-height: 1.08;
+    font-weight: 400;
+    margin: 0 0 1.2rem;
+    text-wrap: balance;
+    color: var(--flame);
+  }
+
+  .claim {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 3.2vw, 1.7rem);
+    line-height: 1.45;
+    color: var(--text);
+    margin: 0;
+    max-width: 40ch;
+  }
+
+  .updated {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 1.5rem 0 0;
+  }
+
+  main { padding: 4rem 0 5rem; }
+
+  section { margin: 0 0 3.5rem; max-width: var(--measure); }
+  section:last-child { margin-bottom: 0; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--flame);
+    margin: 0 0 0.9rem;
+    text-wrap: balance;
+  }
+
+  p { margin: 0 0 1.1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--flame); }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+  .facts {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    background: var(--edge);
+    border: 1px solid var(--edge);
+    border-radius: 0.9rem;
+    overflow: hidden;
+    max-width: var(--measure);
+  }
+  .facts div {
+    background: var(--raised);
+    padding: 1.15rem 1.4rem;
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .facts dt, .facts dd { margin: 0; }
+  .facts .q { flex: 1 1 auto; }
+  .facts .a {
+    flex: 0 0 auto;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  ul.plain { margin: 0; padding-left: 1.15rem; color: var(--muted); }
+  ul.plain li { margin-bottom: 0.5rem; }
+  ul.plain strong { color: var(--text); font-weight: 600; }
+
+  .contact {
+    background: var(--raised);
+    border: 1px solid var(--edge);
+    border-radius: 0.9rem;
+    padding: 1.6rem 1.9rem;
+    max-width: var(--measure);
+  }
+  .contact .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+  .contact .addr {
+    font-family: var(--serif);
+    font-size: clamp(1.15rem, 3.2vw, 1.7rem);
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  /* Underlined even at rest: gold alone does not mean "link" on these pages (the eyebrow and
+     the answers above are gold too), and hover is not a thing a phone has. */
+  .contact .addr a {
+    text-decoration-color: rgba(242,193,78,0.45);
+    text-underline-offset: 4px;
+  }
+  .contact .addr a:hover { text-decoration-color: currentColor; }
+
+  footer {
+    border-top: 1px solid var(--edge);
+    background: var(--ground-deep);
+    padding: 2.5rem 0 3.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  footer p { margin: 0 0 0.5rem; }
+  /* A bare line of text is a ~16px tap target; this gives the standalone footer link a
+     comfortable one on a phone without moving anything visibly. */
+  footer a { display: inline-block; padding: 0.35rem 0; }
+
+  @media (max-width: 640px) {
+    header.hero { padding: 3.5rem 0 2.5rem; }
+    .facts div { flex-direction: column; gap: 0.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow">
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Privacy Policy</p>
+      <h1>Glowtether collects nothing.</h1>
+      <p class="claim">No account. No analytics. No advertising. No network requests of any kind — there is no server behind this game and nothing in it that sends your data anywhere.</p>
+      <p class="updated">Last updated 15 August 2026. This is the policy for the current App Store version of Glowtether.</p>
+    </header>
+  </div>
+</div>
+
+<div class="wrap">
+  <main>
+
+    <section>
+      <h2>What that means</h2>
+      <p>Most privacy policies are long because there is a great deal to disclose. This one is short because there is nothing to disclose. Glowtether is a single-player game that runs entirely on your device.</p>
+      <p>We do not collect, store, transmit, sell or share any information about you. There is no account system, no analytics library and no advertising library in the app, no server of ours for it to talk to, and no line of Glowtether's own code that opens a network connection. Like every app, it is built on a general-purpose game engine that is capable of networking; Glowtether simply never asks it to.</p>
+    </section>
+
+    <section>
+      <h2>The questions Apple asks</h2>
+      <dl class="facts">
+        <div><dt class="q">Do we or our partners collect data from this app?</dt> <dd class="a">No</dd></div>
+        <div><dt class="q">Is any data linked to your identity?</dt> <dd class="a">No</dd></div>
+        <div><dt class="q">Is any data used to track you across apps or sites?</dt> <dd class="a">No</dd></div>
+        <div><dt class="q">Are there third-party SDKs, analytics or ad networks?</dt> <dd class="a">None</dd></div>
+        <div><dt class="q">Does the app require an account?</dt> <dd class="a">No</dd></div>
+        <div><dt class="q">Does the app request any device permissions?</dt> <dd class="a">None</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>What is stored on your device</h2>
+      <p>The game keeps a small save file in its own storage so your progress survives closing the app. It never leaves your phone. It holds:</p>
+      <ul class="plain">
+        <li><strong>Your records</strong> — best score, course completions and stars, daily history.</li>
+        <li><strong>Lifetime counters</strong> — lanterns lit, distance climbed, and the like, which is what unlocks fireflies.</li>
+        <li><strong>Your settings</strong> — sound, haptics and reduce motion.</li>
+      </ul>
+      <p>To erase all of it, delete the app from your device. You do not need to ask us, and there would be nothing for us to act on if you did: we hold no copy, so there is no record of you anywhere for us to find, hand over or delete. The same fact is the catch — once it is gone it cannot be restored, and that is the cost of keeping nothing.</p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>Glowtether is rated 4+ and suitable for all ages. Since it collects no information from anyone, it collects none from children either. There is no advertising, no in-app purchase and no link out of the game.</p>
+    </section>
+
+    <section>
+      <h2>Changes</h2>
+      <p>If a future version of the game ever needed to collect anything — it has no plans to — this page would say so plainly, and the App Store privacy label would be updated before that version shipped.</p>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <div class="contact">
+        <p class="label">Contact</p>
+        <p class="addr"><a href="mailto:ramitheschwami@gmail.com">ramitheschwami<wbr>@gmail.com</a></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Glowtether — Light the Night</p>
+    <p><a href="support.html">Support</a></p>
+    <p>&copy; 2026 Glowtether</p>
+  </div>
+</footer>
+</body>
+</html>
